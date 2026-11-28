@@ -3,8 +3,8 @@
 
 	var suSundanese = {
 		id: 'su-sundanese',
-		name: 'su-sundanese',
-		description: 'Sundanese keyboard (Sundanese Script)',
+		name: 'Sundanese Script',
+		description: 'Sundanese Script',
 		date: '2026-11-09',
 		URL: 'https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:UniversalLanguageSelector/Input_methods/su-sundanese',
 		author: 'Mapping by Rafka Aditia and Deepturquoise, Implementation by Sarah Wu',
@@ -12,7 +12,7 @@
 		version: '1.0',
 		patterns: [
 
-            // Standalone Consonant
+			// Standalone Consonant
 			[ 'k', 'ᮊ' ],
 			[ 'g', 'ᮌ' ],
 			[ 'G', 'ᮍ' ],
@@ -37,9 +37,9 @@
 			[ 'z', 'ᮐ' ],
 			[ 'K', 'ᮮ' ],
 			[ 'S', 'ᮯ' ],
-            [ 'h', 'ᮠ' ],
+			[ 'h', 'ᮠ' ],
 
-            // Standalone Vowels
+			// Standalone Vowels
 			[ 'a', 'ᮃ' ],
 			[ '\\{', 'ᮆ' ],
 			[ 'I', 'ᮄ' ],
@@ -48,7 +48,7 @@
 			[ 'E', 'ᮈ' ],
 			[ '\\}', 'ᮉ' ],
 
-            // Diacritic Vowels
+			// Diacritic Vowels
 			[ '\\[', '\u1BA6' ], // SUNDANESE VOWEL SIGN PANAELAENG (ae)
 			[ 'i', '\u1BA4' ], // SUNDANESE VOWEL SIGN PANGHULU (i)
 			[ 'o', '\u1BA7' ], // SUNDANESE VOWEL SIGN PANOLONG (o)
@@ -56,7 +56,7 @@
 			[ 'e', '\u1BA8' ], // SUNDANESE VOWEL SIGN PAMEPET (e)
 			[ ']', '\u1BA9' ], // SUNDANESE VOWEL SIGN PANEULEUNG (eu)
 
-            // Diacritic Consonants
+			// Diacritic Consonants
 			[ 'Q', '\u1B81' ], // adds a final /r/
 			[ 'N', '\u1B80' ], // adds a final /ng/
 			[ 'R', '\u1BA2' ], // inserts an /r/
@@ -65,7 +65,7 @@
 			[ 'H', '\u1B82' ], // adds a final /h/
 			[ '\\;', '\u1BAA' ],
 
-            // Numerals
+			// Numerals
 			[ '0', '᮰' ],
 			[ '1', '᮱' ],
 			[ '2', '᮲' ],
