@@ -3,7 +3,7 @@
 
 	var hiInScript, maithiliPatterns, maithiliInScript;
 	hiInScript = $.ime.inputmethods[ 'hi-inscript' ];
-	maithiliPatterns = $.extend( hiInScript.patterns, [ [ 'z', '\u02BC' ] ] ); // apostrophe
+	maithiliPatterns = hiInScript.patterns.concat( [ [ 'z', '\u02BC' ] ]); // apostrophe
 
 	maithiliInScript = {
 		id: 'mai-inscript',
