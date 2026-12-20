@@ -1,6 +1,26 @@
 ( function ( $ ) {
 	'use strict';
 
+	var storageKey = 'jquery.ime.preferences';
+
+	function filterValidItems( list, isValid ) {
+		var i,
+			result = [];
+
+		if ( !Array.isArray( list ) ) {
+			return result;
+		}
+
+		for ( i = 0; i < list.length && result.length < 5; i++ ) {
+			if ( typeof list[ i ] === 'string' && isValid( list[ i ] ) &&
+				result.indexOf( list[ i ] ) === -1 ) {
+				result.push( list[ i ] );
+			}
+		}
+
+		return result;
+	}
+
 	$.extend( $.ime.preferences, {
 		registry: {
 			isDirty: false,
@@ -82,11 +102,96 @@
 		},
 
 		save: function () {
-			// save registry in cookies or localstorage
+			if ( !this.registry.isDirty ) {
+				return;
+			}
+
+			try {
+				window.localStorage.setItem(
+					storageKey,
+					JSON.stringify( {
+						language: this.registry.language,
+						previousLanguages: this.registry.previousLanguages,
+						previousInputMethods: this.registry.previousInputMethods,
+						imes: this.registry.imes
+					} )
+				);
+
+				this.registry.isDirty = false;
+			} catch ( e ) {
+				// Continue using in-memory preferences.
+			}
 		},
 
 		load: function () {
-			// load registry from cookies or localstorage
+			var raw, data, languages, sources, imes, lang, im, keys, i;
+
+			if ( this.isLoaded ) {
+				return;
+			}
+
+			this.isLoaded = true;
+
+			if ( this.registry.isDirty ) {
+				return;
+			}
+
+			try {
+				raw = window.localStorage.getItem( storageKey );
+				if ( !raw ) {
+					return;
+				}
+				data = JSON.parse( raw );
+			} catch ( e ) {
+				return;
+			}
+
+			if ( !data || typeof data !== 'object' || Array.isArray( data ) ) {
+				return;
+			}
+
+			languages = $.ime.languages || {};
+			sources = $.ime.sources || {};
+
+			if ( typeof data.language === 'string' &&
+				Object.prototype.hasOwnProperty.call( languages, data.language ) ) {
+				this.registry.language = data.language;
+			}
+
+			if ( Array.isArray( data.previousLanguages ) ) {
+				this.registry.previousLanguages = filterValidItems(
+					data.previousLanguages,
+					function ( code ) {
+						return Object.prototype.hasOwnProperty.call( languages, code );
+					}
+				);
+			}
+
+			if ( Array.isArray( data.previousInputMethods ) ) {
+				this.registry.previousInputMethods = filterValidItems(
+					data.previousInputMethods,
+					function ( id ) {
+						return Object.prototype.hasOwnProperty.call( sources, id );
+					}
+				);
+			}
+
+			if ( data.imes && typeof data.imes === 'object' && !Array.isArray( data.imes ) ) {
+				imes = { en: 'system' };
+				keys = Object.keys( data.imes );
+				for ( i = 0; i < keys.length; i++ ) {
+					lang = keys[ i ];
+					im = data.imes[ lang ];
+					if ( Object.prototype.hasOwnProperty.call( languages, lang ) &&
+						typeof im === 'string' &&
+						( im === 'system' || Object.prototype.hasOwnProperty.call( sources, im ) ) ) {
+						imes[ lang ] = im;
+					}
+				}
+				this.registry.imes = imes;
+			}
+
+			this.registry.isDirty = false;
 		}
 	} );
 }( jQuery ) );
