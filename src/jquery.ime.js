@@ -232,6 +232,12 @@
 			if ( e.which === 16 ) { // shift key
 				this.shifted = true;
 			}
+			// handle backspace
+			if ( e.which === 8 ) {
+				// Blank the context
+				this.context = '';
+				return true;
+			}
 		},
 
 		/**
@@ -249,13 +255,6 @@
 			}
 
 			if ( !this.inputmethod ) {
-				return true;
-			}
-
-			// handle backspace
-			if ( e.which === 8 ) {
-				// Blank the context
-				this.context = '';
 				return true;
 			}
 
