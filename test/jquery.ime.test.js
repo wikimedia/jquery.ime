@@ -76,6 +76,62 @@
 		} );
 	} );
 
+	QUnit.test( 'ContentEditableEntry dispatches native events', ( assert ) => {
+		var $parent = $( '<div>' ).appendTo( '#qunit-fixture' ),
+			$editor = $( '<div>' )
+				.prop( 'contentEditable', 'true' )
+				.appendTo( $parent ),
+			editor = $editor[ 0 ],
+			nativeEvents = [],
+			jqueryEvents = [],
+			bubbledEvents = [];
+
+		[ 'compositionstart', 'compositionend', 'input' ].forEach( ( type ) => {
+			editor.addEventListener( type, ( event ) => {
+				nativeEvents.push( [ event.type, editor.textContent ] );
+			} );
+
+			$editor.on( type, ( event ) => {
+				jqueryEvents.push( event.type );
+			} );
+
+			$parent[ 0 ].addEventListener( type, ( event ) => {
+				bubbledEvents.push( event.type );
+			} );
+		} );
+
+		$editor.ime( { showSelector: false } );
+		$editor.trigger( 'focus' );
+
+		setCollapsedSelection( editor, 0 );
+
+		$editor.data( 'ime' ).textEntry.replaceTextAtSelection( 0, 'അ' );
+
+		assert.strictEqual( editor.textContent, 'അ', 'Text is inserted correctly' );
+
+		assert.deepEqual(
+			nativeEvents,
+			[
+				[ 'compositionstart', '' ],
+				[ 'compositionend', 'അ' ],
+				[ 'input', 'അ' ]
+			],
+			'Native listeners receive events at the correct stages'
+		);
+
+		assert.deepEqual(
+			jqueryEvents,
+			[ 'compositionstart', 'compositionend', 'input' ],
+			'jQuery listeners receive events in order'
+		);
+
+		assert.deepEqual(
+			bubbledEvents,
+			[ 'compositionstart', 'compositionend', 'input' ],
+			'Events bubble to parent elements'
+		);
+	} );
+
 	QUnit.test( 'Selector tests', function ( assert ) {
 		var selector = textareaIME.selector.data( 'imeselector' ),
 			done = assert.async( 4 );
