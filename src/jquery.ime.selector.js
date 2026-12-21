@@ -58,6 +58,7 @@
 		constructor: IMESelector,
 
 		init: function () {
+			$.ime.preferences.load();
 			this.prepareSelectorMenu();
 			this.position();
 			this.$imeSetting.hide();
