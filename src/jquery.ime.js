@@ -41,6 +41,45 @@
 	}
 
 	/**
+	 * Match an input string against an array of transliteration rules.
+	 *
+	 * @param {Array} patterns
+	 * @param {string} input
+	 * @param {string} context
+	 * @return {Object|null} Transliteration object, or null if no rule matched.
+	 */
+	function matchPatterns( patterns, input, context ) {
+		var i, rule, regex, replacement, contextRegex;
+
+		for ( i = 0; i < patterns.length; i++ ) {
+			rule = patterns[ i ];
+			// eslint-disable-next-line security/detect-non-literal-regexp
+			regex = new RegExp( rule[ 0 ] + '$' );
+
+			// Last item in the rules.
+			// It can also be a function, because the replace
+			// method can have a function as the second argument.
+			replacement = rule.slice( -1 )[ 0 ];
+
+			// Input string match test
+			if ( regex.test( input ) ) {
+				// Context test required?
+				if ( rule.length === 3 ) {
+					// eslint-disable-next-line security/detect-non-literal-regexp
+					contextRegex = new RegExp( rule[ 1 ] + '$' );
+					if ( contextRegex.test( context ) ) {
+						return { noop: false, output: input.replace( regex, replacement ) };
+					}
+				} else {
+					return { noop: false, output: input.replace( regex, replacement ) };
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * IME Class
 	 *
 	 * @class IME
@@ -165,7 +204,7 @@
 		 * "output": string, the transliterated input or input unmodified.
 		 */
 		transliterate: function ( input, context, altGr ) {
-			var patterns, regex, contextRegex, rule, replacement, i, retval;
+			var patterns, retval;
 
 			if ( altGr ) {
 				patterns = this.inputmethod.patterns_x || [];
@@ -173,15 +212,14 @@
 				patterns = this.inputmethod.patterns || [];
 			}
 
-			if ( this.shifted ) {
-				// if shift is pressed give priority for the patterns_shift
-				// if exists.
-				// Example: Shift+space where shift does not alter the keycode
-				patterns = ( this.inputmethod.patterns_shift || [] )
-					.concat( patterns );
-			}
-
 			if ( typeof patterns === 'function' ) {
+				if ( this.shifted && this.inputmethod.patterns_shift ) {
+					retval = matchPatterns( this.inputmethod.patterns_shift, input, context );
+					if ( retval ) {
+						return retval;
+					}
+				}
+
 				// For backwards compatibility, allow the rule functions to return plain
 				// string. Determine noop by checking whether input is different from
 				// output. If the rule function returns object, just return it as-is.
@@ -193,33 +231,17 @@
 				return retval;
 			}
 
-			for ( i = 0; i < patterns.length; i++ ) {
-				rule = patterns[ i ];
-				// eslint-disable-next-line security/detect-non-literal-regexp
-				regex = new RegExp( rule[ 0 ] + '$' );
-
-				// Last item in the rules.
-				// It can also be a function, because the replace
-				// method can have a function as the second argument.
-				replacement = rule.slice( -1 )[ 0 ];
-
-				// Input string match test
-				if ( regex.test( input ) ) {
-					// Context test required?
-					if ( rule.length === 3 ) {
-						// eslint-disable-next-line security/detect-non-literal-regexp
-						contextRegex = new RegExp( rule[ 1 ] + '$' );
-						if ( contextRegex.test( context ) ) {
-							return { noop: false, output: input.replace( regex, replacement ) };
-						}
-					} else {
-						return { noop: false, output: input.replace( regex, replacement ) };
-					}
-				}
+			if ( this.shifted ) {
+				// if shift is pressed give priority for the patterns_shift
+				// if exists.
+				// Example: Shift+space where shift does not alter the keycode
+				patterns = ( this.inputmethod.patterns_shift || [] )
+					.concat( patterns );
 			}
 
 			// No matches, return the input
-			return { noop: true, output: input };
+			return matchPatterns( patterns, input, context ) ||
+				{ noop: true, output: input };
 		},
 
 		keyup: function ( e ) {
