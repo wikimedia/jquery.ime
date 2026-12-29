@@ -1116,7 +1116,7 @@ var palochkaVariants = {
 			{ input: 'ie', output: 'गा', description: 'Bodo InScript 2 ie' },
 			{ input: 'or', output: 'दी', description: 'Bodo InScript 2 or' },
 			{ input: 'pt', output: 'जू', description: 'Bodo InScript 2 pt' },
-			// { input: '[]', output: 'ड़', description: 'Bodo InScript 2 []' }, // TODO fix broken rule
+			{ input: '[]', output: 'ड़', description: 'Bodo InScript 2 []' },
 			{ input: 'ASDFGHKL:"', output: 'ओएअइउफखथछठ', description: 'Bodo InScript 2 ASDFGHKL:"' },
 			{ input: 'ha', output: 'पो', description: 'Bodo InScript 2 ha' },
 			{ input: 'js', output: 'रे', description: 'Bodo InScript 2 js' },
@@ -1743,7 +1743,7 @@ var palochkaVariants = {
 			{ input: 'ie', output: 'गा', description: 'Dogri InScript 2 ie' },
 			{ input: 'or', output: 'दी', description: 'Dogri InScript 2 or' },
 			{ input: 'pt', output: 'जू', description: 'Dogri InScript 2 pt' },
-			// { input: '[]', output: 'ड़', description: 'Dogri InScript 2 []' }, // TODO fix broken rule
+			{ input: '[]', output: 'ड़', description: 'Dogri InScript 2 []' },
 			{ input: 'ASDFGHKL:"', output: 'ओएअइउफखथछठ', description: 'Dogri InScript 2 ASDFGHKL:"' },
 			// { input: 'J', output: 'ऱ', description: 'Dogri InScript 2 J' }, // TODO fix missing rule
 			{ input: 'ha', output: 'पो', description: 'Dogri InScript 2 ha' },
@@ -2286,7 +2286,7 @@ var palochkaVariants = {
 			{ input: 'ie', output: 'गा', description: 'Hindi InScript 2 ie' },
 			{ input: 'or', output: 'दी', description: 'Hindi InScript 2 or' },
 			{ input: 'pt', output: 'जू', description: 'Hindi InScript 2 pt' },
-			// { input: '[]', output: 'ड़', description: 'Hindi InScript 2 []' }, // TODO fix broken rule
+			{ input: '[]', output: 'ड़', description: 'Hindi InScript 2 []' },
 			{ input: 'ASDFGHKL:"', output: 'ओएअइउफखथछठ', description: 'Hindi InScript 2 ASDFGHKL:"' },
 			// { input: 'J', output: 'ऱ', description: 'Hindi InScript 2 J' }, // TODO fix missing rule
 			{ input: 'ha', output: 'पो', description: 'Hindi InScript 2 ha' },
