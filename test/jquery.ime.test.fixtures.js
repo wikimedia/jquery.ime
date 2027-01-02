@@ -312,7 +312,82 @@ var palochkaVariants = {
 		description: 'Balinese test',
 		inputmethod: 'ban-manuscript',
 		tests: [
-			{ input: 'tanwarnanrilawasniraarqjamanoharahinunixanix wwaxix puri', output: 'ᬢᬦ᭄ᬯᬃᬡ᭄ᬦᬦ᭄ᬭᬶᬮᬯᬲ᭄ᬦᬶᬭᬵᬋᬚᬫᬦᭀᬳᬭᬳᬶᬦᬸᬦᬶᬗᬦᬶᬂᬯ᭄ᬯᬗᬶᬂᬧᬸᬭᬶ᭞', description: 'sample writing: Kakawin Sutasoma' }
+			// Basic consonants and sandhangan
+			{ input: 'ha', output: 'ᬳ', description: 'Balinese ha' },
+			{ input: 'hi', output: 'ᬳᬶ', description: 'Balinese hi' },
+			{ input: 'hu', output: 'ᬳᬸ', description: 'Balinese hu' },
+
+			// Aksara swara (vowels via h + vowel + space)
+			{ input: 'ha ', output: 'ᬅ', description: 'Balinese independent vowel A (swara)' },
+			{ input: 'hi ', output: 'ᬇ', description: 'Balinese independent vowel I (swara)' },
+			{ input: 'hu ', output: 'ᬉ', description: 'Balinese independent vowel U (swara)' },
+			{ input: 'he ', output: 'ᬏ', description: 'Balinese independent vowel E (swara)' },
+			{ input: 'hq ', output: 'ᬅᭂ', description: 'Balinese independent vowel E pepet (swara)' },
+			{ input: 'ho ', output: 'ᬑ', description: 'Balinese independent vowel O (swara)' },
+
+			// Long aksara swara and long vowels
+			{ input: 'ha a ', output: 'ᬆ', description: 'Balinese long independent vowel AA' },
+			{ input: 'hi i ', output: 'ᬈ', description: 'Balinese long independent vowel II' },
+			{ input: 'hu u ', output: 'ᬊ', description: 'Balinese long independent vowel UU' },
+			{ input: 'he e ', output: 'ᬐ', description: 'Balinese long independent vowel AI' },
+			{ input: 'hq q ', output: 'ᬅᭃ', description: 'Balinese long independent vowel E pepet' },
+			{ input: 'ho o ', output: 'ᬒ', description: 'Balinese long independent vowel AU' },
+			{ input: 'haa', output: 'ᬳᬵ', description: 'Balinese long tedung (aa)' },
+			{ input: 'hii', output: 'ᬳᬷ', description: 'Balinese long ulu sari (ii)' },
+			{ input: 'huu', output: 'ᬳᬹ', description: 'Balinese long suku ilut (uu)' },
+			{ input: 'hee', output: 'ᬳᬿ', description: 'Balinese taleng repa (ee)' },
+			{ input: 'hoo', output: 'ᬳᭁ', description: 'Balinese long o (oo)' },
+			{ input: 'hqq', output: 'ᬳᭃ', description: 'Balinese long pepet (qq)' },
+			{ input: 'hai', output: 'ᬳᬿ', description: 'Balinese diphthong ai' },
+			{ input: 'hau', output: 'ᬳᭁ', description: 'Balinese diphthong au' },
+			{ input: 'hqa', output: 'ᬳᭂᬳ', description: 'Balinese panglancar ha after pepet' },
+
+			// Conjuncts, guwung (cakra) and nania (pengkal)
+			{ input: 'kna', output: 'ᬓ᭄ᬦ', description: 'Balinese conjunct kna' },
+			{ input: 'rakrya', output: 'ᬭᬓ᭄ᬭ᭄ᬬ', description: 'Balinese guwung and nania (rakrya)' },
+
+			// Sigeg and word separation (middle dot / dotted circle)
+			{ input: 'kar ', output: 'ᬓᬭ᭄', description: 'Balinese sigeg ra at word end' },
+			{ input: 'kah ', output: 'ᬓᬄ', description: 'Balinese sigeg bisah' },
+			{ input: 'kax ', output: 'ᬓᬂ', description: 'Balinese sigeg cecek' },
+			{ input: 'panjalu', output: 'ᬧᬜ᭄ᬚᬮᬸ', description: 'Balinese warga aksara without space (panjalu)' },
+			{ input: 'dan juga', output: 'ᬤᬦ᭄ᬚᬸᬕ', description: 'Balinese middle-dot word separation (dan juga)' },
+			{ input: 'dan  juga', output: 'ᬤᬦ᭄\u200Cᬚᬸᬕ', description: 'Balinese double-space ZWNJ break (dan juga)' },
+			{ input: 'tan uni', output: 'ᬢᬦ᭄ᬳᬸᬦᬶ', description: 'Balinese panglancar ha after space + vowel (tan uni)' },
+
+			// Surang (layar/repha) and dwita
+			{ input: 'karna', output: 'ᬓᬃᬡ᭄ᬦ', description: 'Balinese automatic surang dwita (karna)' },
+			{ input: 'dirGa', output: 'ᬤᬶᬃᬕ᭄ᬖ', description: 'Balinese surang dwita with aspirate (dirgha)' },
+			{ input: 'paxgux ', output: 'ᬧᬗ᭄ᬕᬸᬂ', description: 'Balinese medial nga vs final cecek (panggung)' },
+			{ input: 'mayax mqkar ', output: 'ᬫᬬᬂᬫᭂᬓᬭ᭄', description: 'Balinese sigeg cecek and final ra (mayang mekar)' },
+			{ input: 'brahma', output: 'ᬩ᭄ᬭᬳ᭄ᬫ', description: 'Balinese medial ha (brahma)' },
+			{ input: 'wayah wqxi', output: 'ᬯᬬᬄᬯᭂᬗᬶ', description: 'Balinese sigeg bisah (wayah wengi)' },
+			{ input: 'sarwa', output: 'ᬲᬃᬯ᭄ᬯ', description: 'Balinese surang dwita wa (sarwa)' },
+			{ input: 'sqkar jambu', output: 'ᬲᭂᬓᬃᬚᬫ᭄ᬩᬸ', description: 'Balinese surang before next word (sekar jambu)' },
+			{ input: 'karn o', output: 'ᬓᬃᬡ᭄ᬡᭀ', description: 'Balinese dwita na-mahaprana via space (karno)' },
+
+			// Pepet (la lenga, ra repa, guwung macelek)
+			{ input: 'lq', output: 'ᬍ', description: 'Balinese la lenga (le)' },
+			{ input: 'rq', output: 'ᬋ', description: 'Balinese ra repa (re)' },
+			{ input: 'krq', output: 'ᬓᬺ', description: 'Balinese ra repa conjunct (kre)' },
+			{ input: 'lqi', output: 'ᬍ', description: 'Balinese la lenga auto-correction with stray vowel' },
+			{ input: 'manis rqxga', output: 'ᬫᬦᬶᬲ᭄ᬋᬗ᭄ᬕ', description: 'Balinese ra repa conjunct after space (manis rengga)' },
+
+			// Warga aksara
+			{ input: 'hesfi', output: 'ᬳᬾᬱ᭄ᬝᬶ', description: 'Balinese warga aksara s+tha (hesthi)' },
+			{ input: 'kanca', output: 'ᬓᬜ᭄ᬘ', description: 'Balinese warga aksara n+ca (kanca)' },
+			{ input: 'ksa', output: 'ᬓ᭄ᬱ', description: 'Balinese ka + sa sapa (ksa)' },
+			{ input: 'tak suka', output: 'ᬢᬓ᭄ᬲᬸᬓ', description: 'Balinese breaking ka + sa sapa with space (tak suka)' },
+			{ input: 'laksmana', output: 'ᬮᬓ᭄ᬱ᭄ᬫᬦ', description: 'Balinese triple conjunct k+s+m (laksmana)' },
+			{ input: 'pasca', output: 'ᬧᬰ᭄ᬘ', description: 'Balinese auto sa-saga before c (pasca)' },
+			{ input: 'hasja', output: 'ᬳᬰ᭄ᬚ', description: 'Balinese auto sa-saga before j (hasja)' },
+			{ input: 'pasc a', output: 'ᬧᬲ᭄ᬘ', description: 'Balinese reverting sa-saga to sa-dantya (pasca)' },
+			{ input: 'hasj a', output: 'ᬳᬲ᭄ᬚ', description: 'Balinese reverting sa-saga to sa-dantya (hasja)' },
+
+			// Numbers with automatic carik/pangkat
+			{ input: 'sqlasa28April', output: 'ᬲᭂᬮᬲ᭝᭒᭘᭝ᬅᬧ᭄ᬭᬶᬮ᭄', description: 'Balinese automatic number delimiters around digits' },
+
+{ input: 'tanwarnanrilawasniraarqjamanoharahinunixanix wwaxix puri', output: 'ᬢᬦ᭄ᬯᬃᬡ᭄ᬦᬦ᭄ᬭᬶᬮᬯᬲ᭄ᬦᬶᬭᬵᬋᬚᬫᬦᭀᬳᬭᬳᬶᬦᬸᬦᬶᬗᬦᬶᬂᬯ᭄ᬯᬗᬶᬂᬧᬸᬭᬶ᭞', description: 'sample writing: Kakawin Sutasoma' }
 		]
 	},
 	{
@@ -3263,6 +3338,81 @@ var palochkaVariants = {
 		description: 'Javanese Manuscript',
 		inputmethod: 'jv-manuscript',
 		tests: [
+			// Basic consonants and sandhangan
+			{ input: 'ha', output: 'ꦲ', description: 'Javanese ha' },
+			{ input: 'hi', output: 'ꦲꦶ', description: 'Javanese hi' },
+			{ input: 'hu', output: 'ꦲꦸ', description: 'Javanese hu' },
+
+			// Aksara swara (vowels via h + vowel + space)
+			{ input: 'ha ', output: 'ꦄ', description: 'Javanese independent vowel A (swara)' },
+			{ input: 'hi ', output: 'ꦅ', description: 'Javanese independent vowel I (swara)' },
+			{ input: 'hu ', output: 'ꦈ', description: 'Javanese independent vowel U (swara)' },
+			{ input: 'he ', output: 'ꦌ', description: 'Javanese independent vowel E (swara)' },
+			{ input: 'hq ', output: 'ꦄꦼ', description: 'Javanese independent vowel E pepet (swara)' },
+			{ input: 'ho ', output: 'ꦎ', description: 'Javanese independent vowel O (swara)' },
+
+			// Long aksara swara and long vowels (long-tarung)
+			{ input: 'ha a ', output: 'ꦄꦴ', description: 'Javanese long independent vowel AA' },
+			{ input: 'hi i ', output: 'ꦇ', description: 'Javanese long independent vowel II' },
+			{ input: 'hu u ', output: 'ꦈꦴ', description: 'Javanese long independent vowel UU' },
+			{ input: 'he e ', output: 'ꦍ', description: 'Javanese long independent vowel AI' },
+			{ input: 'hq q ', output: 'ꦄꦼꦴ', description: 'Javanese long independent vowel E pepet' },
+			{ input: 'ho o ', output: 'ꦎꦴ', description: 'Javanese long independent vowel AU' },
+			{ input: 'kaa', output: 'ꦏꦴ', description: 'Javanese long tarung (aa)' },
+			{ input: 'kii', output: 'ꦏꦷ', description: 'Javanese long wulu (ii)' },
+			{ input: 'kuu', output: 'ꦏꦹ', description: 'Javanese long suku (uu)' },
+			{ input: 'kee', output: 'ꦏꦻ', description: 'Javanese dirga mure (ee)' },
+			{ input: 'koo', output: 'ꦏꦻꦴ', description: 'Javanese long o (oo)' },
+			{ input: 'kqq', output: 'ꦏꦼꦴ', description: 'Javanese long pepet (qq)' },
+			{ input: 'kai', output: 'ꦏꦻ', description: 'Javanese diphthong ai' },
+			{ input: 'kau', output: 'ꦏꦻꦴ', description: 'Javanese diphthong au' },
+			{ input: 'hqa', output: 'ꦲꦼꦲ', description: 'Javanese panglancar h after pepet' },
+
+			// Conjuncts, cakra-pengkal
+			{ input: 'kna', output: 'ꦏ꧀ꦤ', description: 'Javanese conjunct kna' },
+			{ input: 'rakrya', output: 'ꦫꦏꦿꦾ', description: 'Javanese cakra and pengkal (rakrya)' },
+
+			// Sigeg and word separation (middle dot / dotted circle)
+			{ input: 'kar ', output: 'ꦏꦫ꧀', description: 'Javanese sigeg ra at word end' },
+			{ input: 'kah ', output: 'ꦏꦃ', description: 'Javanese sigeg wignyan' },
+			{ input: 'kax ', output: 'ꦏꦁ', description: 'Javanese sigeg cecak' },
+			{ input: 'panjalu', output: 'ꦥꦚ꧀ꦗꦭꦸ', description: 'Javanese warga aksara without space (panjalu)' },
+			{ input: 'dan juga', output: 'ꦢꦤ꧀ꦗꦸꦒ', description: 'Javanese middle-dot word separation (dan juga)' },
+			{ input: 'dan  juga', output: 'ꦢꦤ꧀\u200Cꦗꦸꦒ', description: 'Javanese double-space ZWNJ break (dan juga)' },
+			{ input: 'tan uni', output: 'ꦠꦤ꧀ꦲꦸꦤꦶ', description: 'Javanese panglancar ha after space + vowel (tan uni)' },
+
+			// Layar / repha and dwita
+			{ input: 'karna', output: 'ꦏꦂꦟ꧀ꦤ', description: 'Javanese automatic layar dwita (karna)' },
+			{ input: 'dirGa', output: 'ꦢꦶꦂꦒ꧀ꦓ', description: 'Javanese layar dwita with aspirate (dirgha)' },
+			{ input: 'paxxux ', output: 'ꦥꦔ꧀ꦒꦸꦁ', description: 'Javanese medial nga vs final cecak (panggung)' },
+			{ input: 'mayax mqkar ', output: 'ꦩꦪꦁꦩꦼꦏꦫ꧀', description: 'Javanese sigeg cecak and final ra (mayang mekar)' },
+			{ input: 'brahma', output: 'ꦧꦿꦲ꧀ꦩ', description: 'Javanese medial ha (brahma)' },
+			{ input: 'wayah wqxi', output: 'ꦮꦪꦃꦮꦼꦔꦶ', description: 'Javanese sigeg wignyan (wayah wengi)' },
+			{ input: 'sarwa', output: 'ꦱꦂꦮ꧀ꦮ', description: 'Javanese layar dwita wa (sarwa)' },
+			{ input: 'sqkar jambu', output: 'ꦱꦼꦏꦂꦗꦩ꧀ꦧꦸ', description: 'Javanese layar before next word (sekar jambu)' },
+			{ input: 'karn o', output: 'ꦏꦂꦟ꧀ꦟꦺꦴ', description: 'Javanese dwita na-mahaprana via space (karno)' },
+
+			// Pepet (nga lelet, pa cerek, cakra keret)
+			{ input: 'lq', output: 'ꦊ', description: 'Javanese nga lelet (le)' },
+			{ input: 'rq', output: 'ꦉ', description: 'Javanese pa cerek (re)' },
+			{ input: 'krq', output: 'ꦏꦽ', description: 'Javanese cakra keret (kre)' },
+			{ input: 'lqi', output: 'ꦊ', description: 'Javanese nga lelet auto-correction with stray vowel' },
+			{ input: 'manis rqxga', output: 'ꦩꦤꦶꦱ꧀ꦉꦔ꧀ꦒ', description: 'Javanese pa cerek conjunct after space (manis rengga)' },
+
+			// Warga aksara
+			{ input: 'hesfi', output: 'ꦲꦺꦰ꧀ꦛꦶ', description: 'Javanese warga aksara s+tha (hesthi)' },
+			{ input: 'kanca', output: 'ꦏꦚ꧀ꦕ', description: 'Javanese warga aksara n+ca (kanca)' },
+			{ input: 'ksa', output: 'ꦏ꧀ꦰ', description: 'Javanese ka + sa puspa (ksa)' },
+			{ input: 'tak suka', output: 'ꦠꦏ꧀ꦱꦸꦏ', description: 'Javanese breaking ka + sa puspa with space (tak suka)' },
+			{ input: 'laksmana', output: 'ꦭꦏ꧀ꦰ꧀ꦩꦤ', description: 'Javanese triple conjunct k+s+m (laksmana)' },
+			{ input: 'pasca', output: 'ꦥꦯ꧀ꦕ', description: 'Javanese auto sa-talawya before c (pasca)' },
+			{ input: 'hasja', output: 'ꦲꦯ꧀ꦗ', description: 'Javanese auto sa-talawya before j (hasja)' },
+			{ input: 'pasc a', output: 'ꦥꦱ꧀ꦕ', description: 'Javanese reverting sa-talawya to sa-dantya (pasca)' },
+			{ input: 'hasj a', output: 'ꦲꦱ꧀ꦗ', description: 'Javanese reverting sa-talawya to sa-dantya (hasja)' },
+
+			// Numbers with automatic pada pangkat
+			{ input: 'sqlasa28April', output: 'ꦱꦼꦭꦱ꧇꧒꧘꧇ꦄꦥꦿꦶꦭ꧀', description: 'Javanese automatic pada pangkat around numbers' },
+
 			{ input: 'tanwarnanrilawasniraarqjamanoharahinunixanix wwaxix puri', output: 'ꦠꦤ꧀ꦮꦂꦟ꧀ꦤꦤꦿꦶꦭꦮꦱ꧀ꦤꦶꦫꦴꦉꦗꦩꦤꦺꦴꦲꦫꦲꦶꦤꦸꦤꦶꦔꦤꦶꦁꦮ꧀ꦮꦔꦶꦁꦥꦸꦫꦶ', description: 'sample writing: Kakawin Sutasoma' }
 		]
 	},
@@ -3334,6 +3484,82 @@ var palochkaVariants = {
 		description: 'Kawi Manuscript',
 		inputmethod: 'kaw-manuscript',
 		tests: [
+			// Basic consonants and sandhangan
+			{ input: 'ha', output: '𑼲', description: 'Kawi ha' },
+			{ input: 'hi', output: '𑼲𑼶', description: 'Kawi hi' },
+			{ input: 'hu', output: '𑼲𑼸', description: 'Kawi hu' },
+
+			// Aksara swara (vowels via h + vowel + space)
+			{ input: 'ha ', output: '𑼄', description: 'Kawi independent vowel A (swara)' },
+			{ input: 'hi ', output: '𑼆', description: 'Kawi independent vowel I (swara)' },
+			{ input: 'hu ', output: '𑼈', description: 'Kawi independent vowel U (swara)' },
+			{ input: 'he ', output: '𑼎', description: 'Kawi independent vowel E (swara)' },
+			{ input: 'hq ', output: '𑼄𑽀', description: 'Kawi independent vowel E pepet (swara)' },
+			{ input: 'ho ', output: '𑼐', description: 'Kawi independent vowel O (swara)' },
+
+			// Long aksara swara and long vowels
+			{ input: 'ha a ', output: '𑼅', description: 'Kawi long independent vowel AA' },
+			{ input: 'hi i ', output: '𑼇', description: 'Kawi long independent vowel II' },
+			{ input: 'hu u ', output: '𑼉', description: 'Kawi long independent vowel UU' },
+			{ input: 'he e ', output: '𑼏', description: 'Kawi long independent vowel AI' },
+			{ input: 'hq q ', output: '𑼄𑽀𑼴', description: 'Kawi long independent vowel E pepet' },
+			{ input: 'ho o ', output: '𑼐𑼴', description: 'Kawi long independent vowel AU' },
+			{ input: 'kaa', output: '𑼒𑼴', description: 'Kawi long aa' },
+			{ input: 'kii', output: '𑼒𑼷', description: 'Kawi long ii' },
+			{ input: 'kuu', output: '𑼒𑼹', description: 'Kawi long uu' },
+			{ input: 'kee', output: '𑼒𑼿', description: 'Kawi long ai' },
+			{ input: 'koo', output: '𑼒𑼿𑼴', description: 'Kawi long au' },
+			{ input: 'kqq', output: '𑼒𑽀𑼴', description: 'Kawi long pepet (qq)' },
+			{ input: 'kai', output: '𑼒𑼿', description: 'Kawi diphthong ai' },
+			{ input: 'kau', output: '𑼒𑼿𑼴', description: 'Kawi diphthong au' },
+			{ input: 'hqa', output: '𑼲𑽀𑼲', description: 'Kawi panglancar ha after pepet' },
+
+			// Conjuncts, cakra-pengkal
+			{ input: 'kna', output: '𑼒𑽂𑼥', description: 'Kawi conjunct kna' },
+			{ input: 'rakrya', output: '𑼬𑼒𑽂𑼬𑽂𑼫', description: 'Kawi medial ra and ya (rakrya)' },
+
+			// Sigeg and word separation (middle dot / dotted circle)
+			{ input: 'kar ', output: '𑼒𑼬𑽁', description: 'Kawi sigeg ra at word end' },
+			{ input: 'kah ', output: '𑼒𑼃', description: 'Kawi sigeg visarga' },
+			{ input: 'kax ', output: '𑼒𑼁', description: 'Kawi sigeg anusvara' },
+			{ input: 'panjalu', output: '𑼦𑼛𑽂𑼙𑼭𑼸', description: 'Kawi warga aksara without space (panjalu)' },
+			{ input: 'dan juga', output: '𑼣𑼥𑽂𑼙𑼸𑼔', description: 'Kawi middle-dot word separation (dan juga)' },
+			{ input: 'dan  juga', output: '𑼣𑼥𑽁\u200C𑼙𑼸𑼔', description: 'Kawi double-space ZWNJ break (dan juga)' },
+			{ input: 'tan uni', output: '𑼡𑼥𑽂𑼲𑼸𑼥𑼶', description: 'Kawi panglancar ha after space + vowel (tan uni)' },
+
+			// Repha (layar) and dwita
+			{ input: 'karna', output: '𑼒𑼂𑼠𑽂𑼥', description: 'Kawi automatic repha dwita (karna)' },
+			{ input: 'dirGa', output: '𑼣𑼶𑼂𑼔𑽂𑼕', description: 'Kawi repha dwita with aspirate (dirgha)' },
+			{ input: 'paxgux ', output: '𑼦𑼖𑽂𑼔𑼸𑼁', description: 'Kawi medial nga vs final anusvara (panggung)' },
+			{ input: 'mayax mqkar ', output: '𑼪𑼫𑼁𑼪𑽀𑼒𑼬𑽁', description: 'Kawi sigeg anusvara and final ra (mayang mekar)' },
+			{ input: 'brahma', output: '𑼨𑽂𑼬𑼲𑽂𑼪', description: 'Kawi medial ha (brahma)' },
+			{ input: 'wayah wqxi', output: '𑼮𑼫𑼃𑼮𑽀𑼖𑼶', description: 'Kawi sigeg visarga (wayah wengi)' },
+			{ input: 'sarwa', output: '𑼱𑼂𑼮𑽂𑼮', description: 'Kawi repha dwita wa (sarwa)' },
+			{ input: 'sqkar jambu', output: '𑼱𑽀𑼒𑼂𑼙𑼪𑽂𑼨𑼸', description: 'Kawi repha before next word (sekar jambu)' },
+			{ input: 'karn o', output: '𑼒𑼂𑼠𑽂𑼠𑼾𑼴', description: 'Kawi dwita na-mahaprana via space (karno)' },
+
+			// Pepet (vocalic l, vocalic r, and Kawi long vocalic r)
+			{ input: 'lq', output: '𑼌', description: 'Kawi vocalic l (le)' },
+			{ input: 'rq', output: '𑼊', description: 'Kawi vocalic r (re)' },
+			{ input: 'krq', output: '𑼒𑼺', description: 'Kawi vocalic r sign (kre)' },
+			{ input: 'lqi', output: '𑼌', description: 'Kawi vocalic l auto-correction with stray vowel' },
+			{ input: 'manis rqxga', output: '𑼪𑼥𑼶𑼱𑽂𑼊𑼖𑽂𑼔', description: 'Kawi vocalic r conjunct after space (manis rengga)' },
+			{ input: 'rqq ', output: '𑼋', description: 'Kawi long vocalic r ligature via space' },
+
+			// Warga aksara
+			{ input: 'hesfi', output: '𑼲𑼾𑼰𑽂𑼜𑼶', description: 'Kawi warga aksara s+tha (hesthi)' },
+			{ input: 'kanca', output: '𑼒𑼛𑽂𑼗', description: 'Kawi warga aksara n+ca (kanca)' },
+			{ input: 'ksa', output: '𑼒𑽂𑼰', description: 'Kawi ka + sha (ksa)' },
+			{ input: 'tak suka', output: '𑼡𑼒𑽂𑼱𑼸𑼒', description: 'Kawi breaking ka + sha with space (tak suka)' },
+			{ input: 'laksmana', output: '𑼭𑼒𑽂𑼰𑽂𑼪𑼥', description: 'Kawi triple conjunct k+s+m (laksmana)' },
+			{ input: 'pasca', output: '𑼦𑼯𑽂𑼗', description: 'Kawi auto sa-talawya before c (pasca)' },
+			{ input: 'hasja', output: '𑼲𑼯𑽂𑼙', description: 'Kawi auto sa-talawya before j (hasja)' },
+			{ input: 'pasc a', output: '𑼦𑼱𑽂𑼗', description: 'Kawi reverting sa-talawya to sa-dantya (pasca)' },
+			{ input: 'hasj a', output: '𑼲𑼱𑽂𑼙', description: 'Kawi reverting sa-talawya to sa-dantya (hasja)' },
+
+			// Numbers with automatic delimiters
+			{ input: 'sqlasa28April', output: '𑼱𑽀𑼭𑼱𑽋𑽒𑽘𑽋𑼄𑼦𑽂𑼬𑼶𑼭𑽁', description: 'Kawi automatic number delimiters around digits' },
+			
 			{ input: 'tanwarnanrilawasniraarqjamanoharahinunixanix wwaxix puri', output: '𑼡𑼥𑽂𑼮𑼂𑼠𑽂𑼥𑼥𑽂𑼬𑼶𑼭𑼮𑼱𑽂𑼥𑼶𑼬𑼴𑼊𑼙𑼪𑼥𑼾𑼴𑼲𑼬𑼲𑼶𑼥𑼸𑼥𑼶𑼖𑼥𑼶𑼁𑼮𑽂𑼮𑼖𑼶𑼁𑼦𑼸𑼬𑼶', description: 'sample writing: Kakawin Sutasoma' }
 		]
 	},
