@@ -424,6 +424,10 @@
 			name: 'लिप्यंतरण',
 			source: 'rules/hi/hi-transliteration.js'
 		},
+		'hoc-latn-semicolon': {
+			name: 'Ho Latin Semicolon',
+			source: 'rules/hoc-latn/hoc-latn-semicolon.js'
+		},
 		'hoc-latn-tilde': {
 			name: 'Ho Latin Tilde',
 			source: 'rules/hoc-latn/hoc-latn-tilde.js'
@@ -492,6 +496,10 @@
 			name: 'Esan Awain tilde',
 			source: 'rules/ish/ish-tilde.js'
 		},
+		'izr-tilde': {
+			name: 'Izere tilde',
+			source: 'rules/izr/izr-tilde.js'
+		},
 		'jab-tilde': {
 			name: 'Hyam tilde',
 			source: 'rules/jab/jab-tilde.js'
@@ -536,6 +544,10 @@
 			name: 'Kawi - Manuscript',
 			source: 'rules/kaw-kawi/kaw-manuscript.js'
 		},
+		'kbo-tilde': {
+			name: 'Kẹ̃lị̃kọ́ tilde',
+			source: 'rules/kbo/kbo-tilde.js'
+		},
 		'kbp-tilde': {
 			name: 'Kabɩyɛ tilde',
 			source: 'rules/kbp/kbp-tilde.js'
@@ -544,9 +556,17 @@
 			name: 'Tyap tilde',
 			source: 'rules/kcg/kcg-tilde.js'
 		},
+		'kgp-tilde': {
+			name: 'Kaingang tilde',
+			source: 'rules/kgp/kgp-tilde.js'
+		},
 		'ki-tilde': {
 			name: 'Gĩkũyũ',
 			source: 'rules/ki/ki-tilde.js'
+		},
+		'kix-tilde': {
+			name: 'Khiamniungan tilde',
+			source: 'rules/kix/kix-tilde.js'
 		},
 		'kk-arabic': {
 			name: 'Kazakh Arabic transliteration',
@@ -575,6 +595,10 @@
 		'kn-transliteration': {
 			name: 'ಲಿಪ್ಯಂತರಣ',
 			source: 'rules/kn/kn-transliteration.js'
+		},
+		'ko-phonetic': {
+			name: 'Korean Phonetic',
+			source: 'rules/ko/ko-phonetic.js'
 		},
 		'ko-rr': {
 			name: 'Korean Revised Romanization',
@@ -657,6 +681,10 @@
 		'maw-tilde': {
 			name: 'Mampruli tilde',
 			source: 'rules/maw/maw-tilde.js'
+		},
+		'mfq-tilde': {
+			name: 'Moba tilde',
+			source: 'rules/mfq/mfq-tilde.js'
 		},
 		'mg-tilde': {
 			name: 'Malagasy tilde',
@@ -930,6 +958,14 @@
 			name: 'इनस्क्रिप्ट २',
 			source: 'rules/sd/sd-inscript2.js'
 		},
+		'sd-persoarabic': {
+			name: 'Perso Arabic',
+			source: 'rules/sd/sd-persoarabic.js'
+		},
+		'sd-sind-inscript': {
+			name: '𑋝𑋡𑋟𑋐𑋢 𑊲𑋑𑋪𑋝𑋪𑊺𑋪𑋙𑋡𑋒𑋪𑋆',
+			source: 'rules/sd/sd-sind-inscript.js'
+		},
 		'sdh-kbd': {
 			name: 'کوردی خوارگ',
 			source: 'rules/sdh/sdh-kbd.js'
@@ -985,6 +1021,10 @@
 		'su-keyboard': {
 			name: 'Sundanese keyboard',
 			source: 'rules/su/su-keyboard.js'
+		},
+		'su-sundanese': {
+			name: 'Sundanese Script',
+			source: 'rules/su/su-sundanese.js'
 		},
 		'sv-normforms': {
 			name: 'Normal forms',
@@ -1057,6 +1097,10 @@
 		'tn-tilde': {
 			name: 'Setswana tilde',
 			source: 'rules/tn/tn-tilde.js'
+		},
+		'tsw-tilde': {
+			name: 'Tsishingini tilde',
+			source: 'rules/tsw/tsw-tilde.js'
 		},
 		'tum-tilde': {
 			name: 'ChiTumbuka tilde',
@@ -1452,7 +1496,7 @@
 		},
 		'hoc-latn': {
 			autonym: 'Ho',
-			inputmethods: [ 'hoc-latn-tilde' ]
+			inputmethods: [ 'hoc-latn-tilde', 'hoc-latn-semicolon' ]
 		},
 		hr: {
 			autonym: 'Hrvatski',
@@ -1490,6 +1534,10 @@
 			autonym: 'awain',
 			inputmethods: [ 'ish-tilde' ]
 		},
+		izr: {
+			autonym: 'Izere',
+			inputmethods: [ 'izr-tilde' ]
+		},
 		jab: {
 			autonym: 'Hyam',
 			inputmethods: [ 'jab-tilde' ]
@@ -1522,6 +1570,10 @@
 			autonym: 'адыгэбзэ (къэбэрдеибзэ)',
 			inputmethods: [ 'cyrl-palochka' ]
 		},
+		kbo: {
+			autonym: 'Kẹ̃lị̃kọ́',
+			inputmethods: [ 'kbo-tilde' ]
+		},
 		kbp: {
 			autonym: 'Kabɩyɛ',
 			inputmethods: [ 'kbp-tilde' ]
@@ -1534,9 +1586,17 @@
 			autonym: 'kɛ́nyáŋ',
 			inputmethods: [ 'mul-cm' ]
 		},
+		kgp: {
+			autonym: 'Kaingang',
+			inputmethods: [ 'kgp-tilde' ]
+		},
 		ki: {
 			autonym: 'Gĩkũyũ',
 			inputmethods: [ 'ki-tilde' ]
+		},
+		kix: {
+			autonym: 'Khiamniungan',
+			inputmethods: [ 'kix-tilde' ]
 		},
 		kk: {
 			autonym: 'Қазақша',
@@ -1552,7 +1612,7 @@
 		},
 		ko: {
 			autonym: '한국어',
-			inputmethods: [ 'ko-rr' ]
+			inputmethods: [ 'ko-phonetic', 'ko-rr' ]
 		},
 		kr: {
 			autonym: 'kanuri',
@@ -1625,6 +1685,10 @@
 		maw: {
 			autonym: 'Ŋmampulli',
 			inputmethods: [ 'maw-tilde' ]
+		},
+		mfq: {
+			autonym: 'Muaba',
+			inputmethods: [ 'mfq-tilde' ]
 		},
 		mg: {
 			autonym: 'Malagasy',
@@ -1792,7 +1856,7 @@
 		},
 		sd: {
 			autonym: 'सिंधी',
-			inputmethods: [ 'sd-inscript2' ]
+			inputmethods: [ 'sd-persoarabic', 'sd-sind-inscript', 'sd-inscript2' ]
 		},
 		sdh: {
 			autonym: 'کوردی خوارگ',
@@ -1848,7 +1912,7 @@
 		},
 		su: {
 			autonym: 'Sunda',
-			inputmethods: [ 'su-keyboard' ]
+			inputmethods: [ 'su-keyboard', 'su-sundanese' ]
 		},
 		sv: {
 			autonym: 'Svenska',
@@ -1893,6 +1957,10 @@
 		tn: {
 			autonym: 'Setswana',
 			inputmethods: [ 'tn-tilde' ]
+		},
+		tsw: {
+			autonym: 'Tsishingini',
+			inputmethods: [ 'tsw-tilde' ]
 		},
 		tum: {
 			autonym: 'ChiTumbuka',

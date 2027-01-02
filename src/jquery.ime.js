@@ -616,18 +616,29 @@
 		newText
 	) {
 		var textNode, textOffset, newOffset, newRange,
+			element = this.$element[ 0 ],
 			sel = window.getSelection(),
 			range = this.getSelectedRange();
+
+		function dispatchNativeEvent( type, EventConstructor ) {
+			var event;
+
+			try {
+				event = new EventConstructor( type, { bubbles: true } );
+			} catch ( e ) {
+				event = document.createEvent( 'Event' );
+				event.initEvent( type, true, false );
+			}
+
+			element.dispatchEvent( event );
+		}
 
 		if ( !range ) {
 			return;
 		}
 
-		// Trigger any externally registered jQuery compositionstart event listeners.
-		// TODO: Try node.dispatchEvent( new CompositionEvent(...) ) so listeners not
-		// registered using jQuery will also get triggered, then fallback gracefully for
-		// browsers that do not support it.
-		this.$element.trigger( 'compositionstart' );
+		// Notify listeners before modifying the content.
+		dispatchNativeEvent( 'compositionstart', window.CompositionEvent );
 
 		if ( !range.collapsed ) {
 			range.deleteContents();
@@ -659,12 +670,9 @@
 		sel.removeAllRanges();
 		sel.addRange( newRange );
 
-		// Trigger any externally registered jQuery compositionend / input event listeners.
-		// TODO: Try node.dispatchEvent( new CompositionEvent(...) ) so listeners not
-		// registered using jQuery will also get triggered, then fallback gracefully for
-		// browsers that do not support it.
-		this.$element.trigger( 'compositionend' );
-		this.$element.trigger( 'input' );
+		// Notify listeners after modifying the content.
+		dispatchNativeEvent( 'compositionend', window.CompositionEvent );
+		dispatchNativeEvent( 'input', window.InputEvent );
 	};
 
 	/**

@@ -1,26 +1,25 @@
 jQuery.IME
 ==========
 
-jQuery.IME is a jQuery based input method editor library supporting more than
+jQuery.IME is a jQuery-based input method editor library supporting more than
 220 input methods across more than 120 languages.
 
 ![jQuery.IME Demo](./examples/images/demo.gif)
 
-These input methods are well tested. Initially the input methods were
-contributed by the Wikimedia community. By now many input methods have also
-been contributed by Red Hat.
+These input methods are well tested. Initially, they were contributed by the
+Wikimedia community. Many input methods have also been contributed by Red Hat.
 
-This project is a Wikimedia foundation initiative to provide language technology
+This project is a Wikimedia Foundation initiative to provide language technology
 tools to a wider audience outside the Wikimedia universe.
 
-This input tool is widely deployed in all Wikimedia projects (eg: wikipedia).
-
+This input tool is widely deployed across Wikimedia projects, including Wikipedia.
 
 Quick start
 -----------
 
 ```bash
 git clone https://github.com/wikimedia/jquery.ime.git
+cd jquery.ime
 ```
 
 Load the necessary scripts:
@@ -39,8 +38,8 @@ To add input method support to all editable elements:
 $( 'textarea, [contenteditable], input[type=text], input[type=search], input:not([type])' ).ime();
 ```
 
-jquery.ime provides a jquery plugin function `$.fn.ime()` to add input method
-support for any editable elements in a page.
+jquery.ime provides a jQuery plugin function, `$.fn.ime()`, to add input method
+support to supported editable elements on a page.
 
 Language selection API
 ----------------------
@@ -48,7 +47,7 @@ Language selection API
 Instead of using the default language selector, you can roll your own:
 
 ```javascript
-$myDiv= $( '.foo' );
+$myDiv = $( '.foo' );
 $myDiv.ime( { showSelector: false } );
 ime = $myDiv.data( 'ime' );
 $elements.on( 'imeLanguageChange', function () { ... } );
@@ -61,15 +60,17 @@ inputMethods = ime.getInputMethods( currentLanguageCode );
 ime.setIM( inputMethods[ 0 ].id );
 ```
 
-See examples/ced/ced.html for a more complete example.
+See [examples/ced/ced.html](examples/ced/ced.html) for a more complete example.
 
 Running
 -------
 
--If you have python installed, run
--```bash
- python3 -m http.server
--```
+If you have Python 3 installed, run the following command from the repository
+root to start a local HTTP server:
+
+```bash
+python3 -m http.server
+```
 
 Alternatively, many programming languages provide one liner commands to start a
 simple http static servers. You can use [any one of them](https://gist.github.com/willurd/5720255)

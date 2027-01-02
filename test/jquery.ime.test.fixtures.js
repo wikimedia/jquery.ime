@@ -2515,6 +2515,38 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Ho Latin Semicolon test',
+		inputmethod: 'hoc-latn-semicolon',
+		tests: [
+			{ input: 'I;m pi..z; a\\; Sarak; a\\... a\\^', output: 'Ím pït́ a; Saraḱ a... a^', description: 'I;m pi..z; a\\; Sarak; a...' },
+			{ input: 'K;C;Z;P;k;c;z;p;', output: 'ḰĆT́Ṕḱćt́ṕ', description: 'Ho consonants K;C;T;P;k;c;z;p;' },
+			{ input: 'W;w;', output: 'Ṕṕ', description: 'Ho consonants W;w;' },
+			{ input: 'T;D;R;t;d;r;', output: 'ṬḌṚṭḍṛ', description: 'Ho consonants T;D;R;t;d;r;' },
+			{ input: 'N;J;n;j;', output: 'ṄŃṅń', description: 'Ho consonants N;J;n;j;' },
+			{ input: 'A;E;I;O;U;a;e;i;o;u;', output: 'ÁÉÍÓÚáéíóú', description: 'Ho vowels acute' },
+			{ input: 'Á;É;Í;Ó;Ú;á;é;í;ó;ú;', output: 'ÃẼĨÕŨãẽĩõũ', description: 'Ho vowels tilde' },
+			{ input: 'Ã;Ẽ;Ĩ;Õ;Ũ;ã;ẽ;ĩ;õ;ũ;', output: 'ÄËÏÖÜäëïöü', description: 'Ho vowels dieresis' },
+			{ input: 'Ä;Ë;Ï;Ö;Ü;ä;ë;ï;ö;ü;', output: 'ÀÈÌÒÙàèìòù', description: 'Ho vowels grave' },
+			{ input: 'À;È;Ì;Ò;Ù;à;è;ì;ò;ù;', output: 'ÂÊÎÔÛâêîôû', description: 'Ho vowels circumflex' },
+			{ input: 'A`E`I`O`U`a`e`i`o`u`', output: 'ÀÈÌÒÙàèìòù', description: 'Ho vowels A`E`I`O`U`a`e`i`o`u`' },
+			{ input: 'A~E~I~O~U~a~e~i~o~u~', output: 'ÃẼĨÕŨãẽĩõũ', description: 'Ho vowels A~E~I~O~U~a~e~i~o~u~' },
+			{ input: 'A\u005EE\u005EI\u005EO\u005EU\u005Ea\u005Ee\u005Ei\u005Eo\u005Eu\u005E', output: 'ÂÊÎÔÛâêîôû', description: 'Ho vowels A^E^I^O^U^a^e^i^o^u^' },
+			{ input: 'A..E..I..O..U..a..e..i..o..u..', output: 'ẠẸÏỌÜạẹïọü', description: 'Ho vowels A..E..I..O..U..a..e..i..o..u..' },
+			{ input: '.;', output: '·', description: 'Ho punctuation middle dot' },
+			{ input: '\\;', output: ';', description: 'Ho punctuation \u005C;' },
+			{ input: '<>‹‹››', output: '‹›«»', description: 'Ho quotes <><<››' },
+			{ input: 'Maz;kamdak;', output: 'Mat́kamdaḱ', description: 'Maz;kamdak;' },
+			{ input: 'Ṕ;', output: 'P', description: 'Ho consonants Ḱ reverse' },
+			{ input: 'Ṭ; Ḍ; Ṛ;', output: 'T D R', description: 'Ho consonants TDR reverse' },
+			{ input: 'T..D..R..', output: 'ṬḌṚ', description: 'Ho consonants T..D..R..' },
+			{ input: 'Ṅ;Ń;', output: 'NJ', description: 'Ho consonants NJ reverse' },
+			{ input: '\\~\\`\\^\\‹\\›\\;', output: '~`^<>;', description: 'Ho punctuations \u005C~\u005C`\u005C^\u005C<\u005C>\u005C;' },
+			{ input: 'a\u005C\u005E', output: 'a\u005E', description: 'Ho a\u005C\u005E' },
+			{ input: 'Ạ..Ẹ..Ï..Ọ..Ü..', output: 'ÄËÏ..ÖÜ..', description: 'Ho vowels Ạ..Ẹ..Ï..Ọ..Ü..' },
+			{ input: 'Â;Ê;Î;Ô;Û;', output: 'AEIOU', description: 'Ho vowels reverse' }
+		]
+	},
+	{
 		description: 'Ho Latin Tilde test',
 		inputmethod: 'hoc-latn-tilde',
 		tests: [
@@ -3252,6 +3284,17 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Izere tilde test',
+		inputmethod: 'izr-tilde',
+		tests: [
+			{ input: 'a~/e~/i~/o~/u~/', output: 'a\u0301e\u0301i\u0301o\u0301u\u0301', description: 'Izere tilde lowercase acute: á é í ó ú' },
+			{ input: 'A~/E~/I~/O~/U~/', output: 'A\u0301E\u0301I\u0301O\u0301U\u0301', description: 'Izere tilde uppercase acute: Á É Í Ó Ú' },
+			{ input: 'a~\\e~\\i~\\o~\\u~\\', output: 'a\u0300e\u0300i\u0300o\u0300u\u0300', description: 'Izere tilde lowercase grave: à è ì ò ù' },
+			{ input: 'A~\\E~\\I~\\O~\\U~\\', output: 'A\u0300E\u0300I\u0300O\u0300U\u0300', description: 'Izere tilde uppercase grave: À È Ì Ò Ù' },
+			{ input: 'e~_o~_E~_O~_', output: 'e\u0331o\u0331E\u0331O\u0331', description: 'Izere tilde macron below: e̱ o̱ E̱ O̱' }
+		]
+	},
+	{
 		description: 'Hyam tilde test',
 		inputmethod: 'jab-tilde',
 		tests: [
@@ -3564,6 +3607,24 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Keliko tilde test',
+		inputmethod: 'kbo-tilde',
+		tests: [
+			{ input: '~E', output: 'Ẹ', description: 'Keliko tilde ~E -> Ẹ' },
+			{ input: '~e', output: 'ẹ', description: 'Keliko tilde ~e -> ẹ' },
+			{ input: '~I', output: 'Ị', description: 'Keliko tilde ~I -> Ị' },
+			{ input: '~i', output: 'ị', description: 'Keliko tilde ~i -> ị' },
+			{ input: '~N', output: 'Ŋ', description: 'Keliko tilde ~N -> Ŋ' },
+			{ input: '~n', output: 'ŋ', description: 'Keliko tilde ~n -> ŋ' },
+			{ input: '~O', output: 'Ọ', description: 'Keliko tilde ~O -> Ọ' },
+			{ input: '~o', output: 'ọ', description: 'Keliko tilde ~o -> ọ' },
+			{ input: '~U', output: 'Ụ', description: 'Keliko tilde ~U -> Ụ' },
+			{ input: '~u', output: 'ụ', description: 'Keliko tilde ~u -> ụ' },
+			{ input: '~e~/', output: 'ẹ́', description: 'Keliko tilde ~e~/ -> ẹ́' },
+			{ input: '~e~{', output: 'ẹ̃', description: 'Keliko tilde ~e~{ -> ẹ̃' }
+		]
+	},
+	{
 		description: 'Kabiye tilde test',
 		inputmethod: 'kbp-tilde',
 		tests: [
@@ -3589,6 +3650,24 @@ var palochkaVariants = {
 			{ input: 'ji~_~/p', output: 'jí̱p', description: 'Tyap tilde jí̱p' },
 			{ input: 'KWI~/', output: 'KWÍ', description: 'Tyap tilde KWÍ' },
 			{ input: 'JI~_~/P', output: 'JÍ̱P', description: 'Tyap tilde JÍ̱P' }
+		]
+	},
+	{
+		description: 'Kaingang tilde test',
+		inputmethod: 'kgp-tilde',
+		tests: [
+			{ input: 'Ko~/\'y V~ame', output: 'Kó\'y Vãme', description: 'Kaingang tilde Kó\'y Vãme' },
+			{ input: 'f\'a\'Af', output: 'f\'a\'Af', description: 'Kaingang tilde f\'a\'Af' },
+			{ input: 'a~/A~/', output: 'áÁ', description: 'Kaingang tilde áÁ' },
+			{ input: '~a~A', output: 'ãÃ', description: 'Kaingang tilde ãÃ' },
+			{ input: 'f\'e\'Ef', output: 'f\'e\'Ef', description: 'Kaingang tilde f\'e\'Ef' },
+			{ input: 'e~/E~/', output: 'éÉ', description: 'Kaingang tilde éÉ' },
+			{ input: '~e~E', output: 'ẽẼ', description: 'Kaingang tilde ẽẼ' },
+			{ input: '~i~I', output: 'ĩĨ', description: 'Kaingang tilde ĩĨ' },
+			{ input: 'f\'o\'Of', output: 'f\'o\'Of', description: 'Kaingang tilde f\'o\'Of' },
+			{ input: 'o~/O~/', output: 'óÓ', description: 'Kaingang tilde óÓ' },
+			{ input: '~u~U', output: 'ũŨ', description: 'Kaingang tilde ũŨ' },
+			{ input: '~y~Y', output: 'ỹỸ', description: 'Kaingang tilde ỹỸ' }
 		]
 	},
 	{
@@ -3831,7 +3910,17 @@ var palochkaVariants = {
 			{ input: 'kM', output: 'ಕಂ', description: 'kM => ಕಂ' },
 			{ input: 'kH', output: 'ಕಃ', description: 'kH => ಕಃ' },
 			{ input: 'rAxfqfrIy', output: 'ರಾಷ್ಟ್ರೀಯ', description: 'complex consonants ರಾಷ್ಟ್ರೀಯ' },
-			{ input: 'rFfyAMkf', output: 'ರ\u200d್ಯಾಂಕ್', description: 'ZWJ ರ\u200d್ಯಾಂಕ್' } // with ZWJ
+			{ input: 'rFfyAMkf', output: 'ರ\u200d್ಯಾಂಕ್', description: 'ZWJ ರ\u200d್ಯಾಂಕ್' }, // with ZWJ
+			{ input: 'ArFyAMkf', output: 'ಆರ\u200d್ಯಾಂಕ್', description: 'ArFy => ಆರ\u200d್ಯ, ZWJ and virama from one key' },
+			{ input: 'kF', output: 'ಕ', description: 'F types nothing after a letter other than ರ' },
+			{ input: 'aF', output: 'ಅ', description: 'F types nothing after a vowel' },
+			{ input: 'kfFk', output: 'ಕ್ಕ', description: 'F types nothing after a virama' },
+			{ input: 'nffn', output: 'ನ್\u200cನ', description: 'ff => virama + ZWNJ, so no conjunct' },
+			{ input: 'kfff', output: 'ಕ್\u200c', description: 'a third f adds nothing' },
+			{ input: 'jXff', output: 'ಜ಼್\u200c', description: 'ff after a nukta letter keeps the virama visible' },
+			{ input: 'PXff', output: 'ಫ಼್\u200c', description: 'ff after ಫ಼ keeps the virama visible' },
+			{ input: 'sUrfy', output: 'ಸೂರ್ಯ', description: 'rfy => ರ್ಯ, reph and subscript ya' },
+			{ input: 'KX', output: 'ಖ಼', description: 'KX => ಖ಼' }
 		]
 	},
 	{
@@ -4469,6 +4558,35 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Khiamniungan Naga tilde test',
+		inputmethod: 'kix-tilde',
+		tests: [
+			{ input: 'a~\\a~-a~^a~/e~\\e~-e~^e~/i~\\i~-i~^i~/', output: 'àāâáèēêéìīîí', description: 'a/e/i × 4 tones' },
+			{ input: 'o~\\o~-o~^o~/u~\\u~-u~^u~/', output: 'òōôóùūûú', description: 'o/u × 4 tones' },
+			{ input: '~u~\\~u~-~u~^~u~/', output: 'ǜǖü̂ǘ', description: 'ü × 4 tones' },
+			{ input: '~U~\\~U~-~U~^~U~/', output: 'ǛǕÜ̂Ǘ', description: 'Ü × 4 tones' },
+			{ input: '~u~- a~/ e~^ i~\\ o~-', output: 'ǖ á ê ì ō', description: 'mixed tones with spaces' },
+			{ input: '~~ ~ ~x ~', output: '~~ ~ ~x ~', description: 'double tilde, tilde space, tilde+x' },
+			{ input: 'A~\\E~-I~^O~/U~\\', output: 'ÀĒÎÓÙ', description: 'capital tone-marked vowels' },
+			{ input: 'h~u~-he~^i', output: 'hǖhêi', description: 'real word h~u~-he~^i' }
+		]
+	},
+	{
+		description: 'Korean Phonetic test',
+		inputmethod: 'ko-phonetic',
+		tests: [
+			{ input: 'qannzqhaseql', output: '안녕하세요', description: 'annyonghaseyo -> 안녕하세요' },
+			{ input: 'johqaql', output: '좋아요', description: 'johayo -> 좋아요' },
+			{ input: 'gamsahabnida', output: '감사합니다', description: 'gamsahamnida -> 감사합니다' },
+			{ input: 'gimci', output: '김치', description: 'kimchi -> 김치' },
+			{ input: 'jaqgoan', output: '장관', description: 'janggwan -> 장관' },
+			{ input: 'qfgu', output: '야구', description: 'yagu -> 야구' },
+			{ input: 'hangwr', output: '한글', description: 'hangul -> 한글' },
+			{ input: 'hzq', output: '형', description: 'hyeong -> 형' },
+			{ input: 'qoBa', output: '오빠', description: 'oppa -> 오빠' }
+		]
+	},
+	{
 		description: 'Korean RR test',
 		inputmethod: 'ko-rr',
 		tests: [
@@ -4966,6 +5084,13 @@ var palochkaVariants = {
 		inputmethod: 'maw-tilde',
 		tests: [
 			{ input: '~e~n~o~E~N~O', output: 'ɛŋɔƐŊƆ', description: 'Mampruli tilde ɛŋɔƐŊƆ' }
+		]
+	},
+	{
+		description: 'Moba tilde test',
+		inputmethod: 'mfq-tilde',
+		tests: [
+			{ input: 'A~{a~{E~{e~{~E~e~E~{~e~{I~{i~{~I~i~I~{~i~{~N~nO~{o~{~O~o~O~{~o~{', output: 'ÃãẼẽƐɛƐ̃ɛ̃ĨĩƖɩƖ̃ɩ̃ŊŋÕõƆɔƆ̃ɔ̃', description: 'Moba tilde ÃãẼẽƐɛƐ̃ɛ̃ĨĩƖɩƖ̃ɩ̃ŊŋÕõƆɔƆ̃ɔ̃' }
 		]
 	},
 	{
@@ -21365,6 +21490,32 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Sindhi Perso Arabic test',
+		inputmethod: 'sd-persoarabic',
+		tests: [
+			{ input: 'qwerty', output: 'قصيرتٿ', description: 'Sindhi Perso Arabic qwerty' },
+			{ input: 'asdfghj', output: 'اسدفگھج', description: 'Sindhi Perso Arabic asdfghj' },
+			{ input: 'QWERTY', output: 'َضِڙٽث', description: 'Sindhi Perso Arabic QWERTY' },
+			{ input: 'GJ', output: 'گهجه', description: 'Sindhi Perso Arabic GJ' },
+			{ input: 'ghjh', output: 'گھجھ', description: 'Sindhi Perso Arabic ghjh' },
+			{ input: 'kK', output: 'ڪْ', description: 'Sindhi Perso Arabic kK' },
+			{ input: 'nm,./', output: 'نم،.ئ', description: 'Sindhi Perso Arabic nm,./' }
+		]
+	},
+	{
+		description: 'Sindhi InScript Khudabadi test',
+		inputmethod: 'sd-sind-inscript',
+		tests: [
+			{ input: '1234567890', output: '𑋱𑋲𑋳𑋴𑋵𑋶𑋷𑋸𑋹𑋰', description: 'Sindhi InScript Khudabadi 1234567890' },
+			{ input: 'qwerty', output: '𑋨𑋦𑋠𑋢𑋤𑋔', description: 'Sindhi InScript Khudabadi qwerty' },
+			{ input: 'asdfgh', output: '𑋧𑋥𑋪𑋡𑋣𑋒', description: 'Sindhi InScript Khudabadi asdfgh' },
+			{ input: 'jkl;', output: '𑋙𑊺𑋍𑋀', description: 'Sindhi InScript Khudabadi jkl;' },
+			{ input: 'x', output: '𑋟', description: 'Sindhi InScript Khudabadi x' },
+			{ input: 'X', output: '𑋟', description: 'Sindhi InScript Khudabadi X' },
+			{ input: 'ZXCVBNM', output: 'Z𑋟𑋌𑋉𑋕𑋃𑋜', description: 'Sindhi InScript Khudabadi ZXCVBNM' }
+		]
+	},
+	{
 		description: 'Southern Kurdish Keyboard test',
 		inputmethod: 'sdh-kbd',
 		tests: [
@@ -21691,6 +21842,18 @@ var palochkaVariants = {
 		]
 	},
 	{
+		description: 'Sundanese Script test',
+		inputmethod: 'su-sundanese',
+		tests: [
+			{ input: 'kqgGcjzJtdnpfvbmyrlwsxh', output: 'ᮊᮋᮌᮍᮎᮏᮐᮑᮒᮓᮔᮕᮖᮗᮘᮙᮚᮛᮜᮝᮞᮟᮠ', description: 'Sundanese standalone consonants' },
+			{ input: 'aIU{OE}', output: 'ᮃᮄᮅᮆᮇᮈᮉ', description: 'Sundanese standalone vowels' },
+			{ input: 'kQ', output: 'ᮊᮁ', description: 'Sundanese ka with -r diacritic' },
+			{ input: 'kR', output: 'ᮊᮢ', description: 'Sundanese ka with -r- diacritic' },
+			{ input: 'k;', output: 'ᮊ᮪', description: 'Sundanese k (removing the -a)' },
+			{ input: 'sun;d', output: 'ᮞᮥᮔ᮪ᮓ', description: 'Writing sunda in Sundanese script' }
+		]
+	},
+	{
 		description: 'Silesian keyboard test',
 		inputmethod: 'szl-tilde',
 		tests: [
@@ -21876,7 +22039,9 @@ var palochkaVariants = {
 			{ input: 'ch', output: 'చ్', description: 'Telugu ch' },
 			{ input: 'j~nu', output: 'జ్ఞు', description: 'Telugu j~nu' },
 			{ input: '~naa', output: 'ఞా', description: 'Telugu ~naa' },
-			{ input: '~lu', output: 'ఌు', description: 'Telugu ~lu' }
+			{ input: '~lu', output: 'ఌు', description: 'Telugu ~lu' },
+			{ input: '~ll', output: 'ౡ', description: 'Telugu ~ll' },
+			{ input: '~l\'', output: 'ౡ', description: 'Telugu ~l\'' }
 		]
 	},
 	{
@@ -21979,6 +22144,24 @@ var palochkaVariants = {
 			{ input: 'Mala~wi', output: 'Malaŵi', description: 'ChiTumbuka tilde test Malaŵi' },
 			{ input: '~Wanthu', output: 'Ŵanthu', description: 'ChiTumbuka tilde test Ŵanthu' },
 			{ input: 'kulimira~^so', output: 'kulimirâso', description: 'ChiTumbuka tilde test kulimirâso' }
+		]
+	},
+	{
+		description: 'Tsishingini tilde test',
+		inputmethod: 'tsw-tilde',
+		tests: [
+			{ input: '~B', output: 'Ɓ', description: 'Tsishingini tilde ~B -> Ɓ' },
+			{ input: '~b', output: 'ɓ', description: 'Tsishingini tilde ~b -> ɓ' },
+			{ input: '~D', output: 'Ɗ', description: 'Tsishingini tilde ~D -> Ɗ' },
+			{ input: '~d', output: 'ɗ', description: 'Tsishingini tilde ~d -> ɗ' },
+			{ input: '~O', output: 'Ɔ', description: 'Tsishingini tilde ~O -> Ɔ' },
+			{ input: '~o', output: 'ɔ', description: 'Tsishingini tilde ~o -> ɔ' },
+			{ input: 'a~_', output: 'a\u0331', description: 'Tsishingini tilde a~_ -> a̱' },
+			{ input: 'e~~', output: 'e\u0303', description: 'Tsishingini tilde e~~ -> ẽ (combining tilde above)' },
+			{ input: "~'", output: '\u02BC', description: "Tsishingini tilde ~' -> \u02BC (glottal stop, modifier letter apostrophe)" },
+			{ input: 'a~/', output: 'a\u0301', description: 'Tsishingini tilde a~/ -> á (high tone, combining acute)' },
+			{ input: 'a~\\', output: 'a\u0300', description: 'Tsishingini tilde a~\\ -> à (low tone, combining grave)' },
+			{ input: 'a~^', output: 'a\u0302', description: 'Tsishingini tilde a~^ -> â (falling tone, combining circumflex)' }
 		]
 	},
 	{
